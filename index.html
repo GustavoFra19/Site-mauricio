@@ -113,7 +113,7 @@
       </template>
     </div>
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <template x-for="p in filtered" :key="tab + p.n">
+      <template x-for="(p, i) in filtered" :key="tab + i">
         <div class="fadeup group text-left bg-white rounded-3xl p-6 border border-mist hover:border-clay hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
           <button @click="zoom = p" aria-label="Ampliar imagem"
                   class="ph relative w-full h-32 rounded-2xl mb-5 flex items-center justify-center text-xs text-forest/40 overflow-hidden cursor-zoom-in">
@@ -261,22 +261,21 @@ function app() {
       { id: 'rosto', label: 'Rosto' }, { id: 'corpo', label: 'Corpo' },
       { id: 'pele', label: 'Saúde da pele' }, { id: 'tec', label: 'Tecnologias' },
     ],
-    procs: [
-      { c: 'rosto', n: 'Toxina Botulínica', d: 'Suaviza rugas de expressão mantendo a naturalidade.' },
-      { c: 'rosto', n: 'Preenchimentos', d: 'Reposição de volume e contorno de forma harmônica.' },
-      { c: 'rosto', n: 'Skin Boosters', d: 'Hidratação profunda e melhora da qualidade da pele.' },
-      { c: 'rosto', n: 'Bioestimuladores de Colágeno', d: 'Estímulo da produção natural de colágeno.' },
-      { c: 'corpo', n: 'Estrias', d: 'Tratamentos para melhorar a aparência e a textura.' },
-      { c: 'corpo', n: 'Flacidez', d: 'Opções para firmeza da pele do corpo.' },
-      { c: 'corpo', n: 'Hiperidrose', d: 'Controle da sudorese excessiva.' },
-      { c: 'pele', n: 'Acne', d: 'Tratamento clínico individualizado, de leve a moderada.' },
-      { c: 'pele', n: 'Melasma e Manchas', d: 'Clareamento com acompanhamento e proteção solar.' },
-      { c: 'pele', n: 'Rosácea', d: 'Controle da vermelhidão e da sensibilidade.' },
-      { c: 'pele', n: 'Check-up e Cirurgias da Pele', d: 'Avaliação de lesões e procedimentos cirúrgicos.' },
-      { c: 'tec', n: 'Laser', d: 'Rejuvenescimento e tratamento de manchas.' },
-      { c: 'tec', n: 'Luz Intensa Pulsada', d: 'Uniformiza o tom e trata vasinhos e manchas.' },
-      { c: 'tec', n: 'Ultrassom Microfocado', d: 'Tecnologia para flacidez de rosto e pescoço.' },
-      { c: 'tec', n: 'Peelings', d: 'Renovação da pele com protocolos personalizados.' },
+        procs: [
+      { c: 'rosto', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'rosto', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'rosto', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'rosto', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'corpo', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'corpo', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'corpo', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'pele', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'pele', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'pele', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'pele', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'tec', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'tec', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
+      { c: 'tec', n: 'Exemplo de procedimento', d: 'Breve descrição do procedimento.' },
     ],
     get filtered() { return this.procs.filter(p => p.c === this.tab) },
     get interests() { return [...new Set(this.procs.map(p => p.n))].concat('Consulta de rotina') },
