@@ -1,0 +1,18 @@
+[x-cloak] { display: none !important }
+html { scroll-behavior: smooth }
+
+/* Animações */
+@keyframes fadeup { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(36,64,58,.45) } 100% { box-shadow: 0 0 0 16px rgba(36,64,58,0) } }
+
+.fadeup { animation: fadeup .6s ease both }
+.float { animation: float 6s ease-in-out infinite }
+.ring { animation: ring 2s infinite }
+
+/* Aparecer ao rolar */
+.reveal { opacity: 0; transform: translateY(26px); transition: all .8s ease }
+.reveal.in { opacity: 1; transform: none }
+
+/* Placeholder de imagem (remover quando tiver as fotos reais) */
+.ph { background: repeating-linear-gradient(45deg, #E9E1D6, #E9E1D6 12px, #F0E9DE 12px, #F0E9DE 24px) }
