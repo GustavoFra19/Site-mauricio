@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dermatologista em Belo Horizonte | Dr. Mauricio Augusto Braga da Silva</title>
-<meta name="description" content="Dermatologia clínica e estética em Belo Horizonte. Agende sua consulta pelo WhatsApp.">
+<title>Dr. Mauricio Augusto Braga da Silva | Dermatologista em Belo Horizonte</title>
+<meta name="description" content="Dr. Mauricio Augusto Braga da Silva, dermatologista em Belo Horizonte. Consultas na Av. Cristiano Machado, Cidade Nova. Agende pelo WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -17,6 +17,24 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. Mauricio Augusto Braga da Silva",
+  "medicalSpecialty": "Dermatology",
+  "url": "https://SEU-DOMINIO.com.br/",
+  "telephone": "+55-31-3484-3100",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Cristiano Machado, 1682, 10º andar, sala 1002",
+    "addressLocality": "Belo Horizonte",
+    "addressRegion": "MG",
+    "postalCode": "31140-660",
+    "addressCountry": "BR"
+  }
+}
+</script>
 </head>
 
 <body class="font-sans bg-sand text-ink antialiased" x-data="app()" x-init="init()">
@@ -202,7 +220,7 @@
 <div x-show="zoom" x-cloak x-transition.opacity
      @click="zoom = null" @keydown.escape.window="zoom = null"
      class="fixed inset-0 z-[60] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-5">
-  <div @click.stop class="relative w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl">
+    <div @click.stop class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"></div>
     <button @click="zoom = null" aria-label="Fechar"
             class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-forest text-lg hover:bg-clay hover:text-white transition">✕</button>
     <div class="ph aspect-[4/3] flex items-center justify-center text-forest/40 text-sm">IMAGEM AMPLIADA</div>
