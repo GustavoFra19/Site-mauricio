@@ -4,7 +4,7 @@ html { scroll-behavior: smooth }
 /* Animações */
 @keyframes fadeup { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(36,64,58,.45) } 100% { box-shadow: 0 0 0 16px rgba(36,64,58,0) } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(15,61,76,.45) } 100% { box-shadow: 0 0 0 16px rgba(15,61,76,0) } }
 
 .fadeup { animation: fadeup .6s ease both }
 .float { animation: float 6s ease-in-out infinite }
@@ -15,4 +15,27 @@ html { scroll-behavior: smooth }
 .reveal.in { opacity: 1; transform: none }
 
 /* Placeholder de imagem (remover quando tiver as fotos reais) */
-.ph { background: repeating-linear-gradient(45deg, #E9E1D6, #E9E1D6 12px, #F0E9DE 12px, #F0E9DE 24px) }
+.ph { background: repeating-linear-gradient(45deg, #E1E8EC, #E1E8EC 12px, #EBF0F3 12px, #EBF0F3 24px) }
+/* Procedimentos: no celular, os cards ficam lado a lado e rolam para o lado */
+@media (max-width: 639px) {
+  .carousel {
+    display: flex !important;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 8px 20px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel > * {
+    flex: 0 0 80%;
+    max-width: 80%;
+    scroll-snap-align: start;
+  }
+}
+/* Topo da página: menos espaço vazio no celular */
+#inicio { padding-top: 5rem; }
+@media (min-width: 768px) {
+  #inicio { padding-top: 8rem; }
+}

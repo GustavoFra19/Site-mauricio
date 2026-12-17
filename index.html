@@ -41,7 +41,7 @@
 </header>
 
 <!-- HERO -->
-<section class="relative pt-32 pb-20 overflow-hidden">
+<section id="inicio" class="relative pb-20 overflow-hidden">
   <div class="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-clay/20 blur-3xl float"></div>
   <div class="absolute bottom-0 -left-24 w-[360px] h-[360px] rounded-full bg-forest/10 blur-3xl float" style="animation-delay:2s"></div>
   <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
@@ -107,12 +107,13 @@
     </div>
     <div class="mt-8 flex gap-2 overflow-x-auto pb-2">
       <template x-for="c in cats" :key="c.id">
-        <button @click="tab = c.id"
+        <button @click="tab = c.id; $refs.carousel.scrollLeft = 0"
           :class="tab === c.id ? 'bg-forest text-sand' : 'bg-white text-forest hover:bg-mist'"
           class="whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium border border-mist transition" x-text="c.label"></button>
       </template>
     </div>
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <p class="sm:hidden text-xs text-ink/50 mt-4">Arraste para o lado para ver mais →</p>
+    <div x-ref="carousel" class="carousel mt-3 sm:mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <template x-for="(p, i) in filtered" :key="tab + i">
         <div class="fadeup group text-left bg-white rounded-3xl p-6 border border-mist hover:border-clay hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
           <button @click="zoom = p" aria-label="Ampliar imagem"
@@ -172,14 +173,18 @@
       <div class="flex gap-4"><i data-lucide="clock" class="w-5 h-5 text-clay mt-1 shrink-0"></i>
         <p class="text-ink/80">Segunda a sexta, 09:00 às 18:00</p></div>
       <div class="flex gap-4"><i data-lucide="phone" class="w-5 h-5 text-clay mt-1 shrink-0"></i>
-        <p class="text-ink/80">(31) 99999-9999</p></div>
+        <p class="text-ink/80">(31) 3484-3100</p></div>
       <div class="flex flex-wrap gap-3 pt-2">
         <a :href="'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)" target="_blank" rel="noopener"
            class="border border-forest/30 text-forest px-5 py-2.5 rounded-full text-sm font-medium hover:bg-forest hover:text-sand transition">Google Maps</a>
         <a :href="'https://waze.com/ul?q=' + encodeURIComponent(address) + '&navigate=yes'" target="_blank" rel="noopener"
            class="border border-forest/30 text-forest px-5 py-2.5 rounded-full text-sm font-medium hover:bg-forest hover:text-sand transition">Waze</a>
       </div>
-      <div class="ph h-44 rounded-2xl flex items-center justify-center text-xs text-forest/40">MAPA / FOTO DA CLÍNICA</div>
+      <div class="h-56 md:h-44 rounded-2xl overflow-hidden border border-mist">
+        <iframe title="Localização do consultório" style="width:100%;height:100%;border:0" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d35602.53408152952!2d-43.927542!3d-19.892821000000005!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa69a6ba80d4253%3A0xd3eae99957578df2!2sAv.%20Cristiano%20Machado%2C%201682%20-%20Cidade%20Nova%2C%20Belo%20Horizonte%20-%20MG%2C%2031140-660%2C%20Brasil!5e1!3m2!1spt-BR!2sus!4v1797550458911!5m2!1spt-BR!2sus"></iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -247,7 +252,7 @@
 <script>
 function app() {
   return {
-    phone: '5531999999999',                         // TROQUE PELO WHATSAPP REAL
+    phone: '553134843100',
     address: 'Av. Cristiano Machado, 1682, Cidade Nova, Belo Horizonte - MG, 31140-660',
     scrolled: false, tab: 'rosto', zoom: null, menu: false,
     form: { nome: '', interesse: '' },
