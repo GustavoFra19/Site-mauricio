@@ -104,7 +104,8 @@
       <p class="text-xs font-medium tracking-widest uppercase text-clay">Prevenção e cuidado</p>
       <h2 class="font-serif text-3xl md:text-4xl text-forest mt-2">Quando procurar um dermatologista?</h2>
     </div>
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <p class="sm:hidden text-xs text-ink/50 mt-4">Arraste para o lado para ver mais →</p>
+    <div class="carousel mt-3 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <template x-for="(c, i) in reasons" :key="c.t">
         <div class="fadeup bg-sand rounded-3xl p-6 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" :style="`animation-delay:${i * 80}ms`">
           <div class="w-11 h-11 rounded-full bg-forest text-sand flex items-center justify-center font-serif" x-text="'0' + (i + 1)"></div>
@@ -190,7 +191,7 @@
       <div class="flex gap-4"><i data-lucide="map-pin" class="w-5 h-5 text-clay mt-1 shrink-0"></i>
        <p class="text-ink/80">Av. Cristiano Machado, 1682 — 10º andar, sala 1002<br>Cidade Nova, Belo Horizonte - MG · CEP 31140-660</p></div>
       <div class="flex gap-4"><i data-lucide="clock" class="w-5 h-5 text-clay mt-1 shrink-0"></i>
-        <p class="text-ink/80">Segunda a sexta, 09:00 às 18:00</p></div>
+      <p class="text-ink/80">Segunda a sexta: 08:00 às 17:00<br>Sábado: 08:00 às 12:00</p></div>
       <div class="flex gap-4"><i data-lucide="phone" class="w-5 h-5 text-clay mt-1 shrink-0"></i>
         <p class="text-ink/80">(31) 3484-3100</p></div>
       <div class="flex flex-wrap gap-3 pt-2">
@@ -220,7 +221,7 @@
 <div x-show="zoom" x-cloak x-transition.opacity
      @click="zoom = null" @keydown.escape.window="zoom = null"
      class="fixed inset-0 z-[60] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-5">
-    <div @click.stop class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"></div>
+  <div @click.stop class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl">
     <button @click="zoom = null" aria-label="Fechar"
             class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-forest text-lg hover:bg-clay hover:text-white transition">✕</button>
     <div class="ph aspect-[4/3] flex items-center justify-center text-forest/40 text-sm">IMAGEM AMPLIADA</div>
