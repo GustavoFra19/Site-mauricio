@@ -135,16 +135,12 @@
     <p class="sm:hidden text-xs text-ink/50 mt-4">Arraste para o lado para ver mais →</p>
     <div x-ref="carousel" class="carousel mt-3 sm:mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <template x-for="(p, i) in filtered" :key="tab + i">
-        <div class="fadeup group text-left bg-white rounded-3xl p-6 border border-mist hover:border-clay hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-          <button @click="zoom = p" aria-label="Ampliar imagem"
-                  class="ph relative w-full h-32 rounded-2xl mb-5 flex items-center justify-center text-xs text-forest/40 overflow-hidden cursor-zoom-in">
-            IMAGEM
-            <span class="absolute top-2 right-2 bg-white/85 rounded-full w-8 h-8 flex items-center justify-center text-sm">🔍</span>
-          </button>
+        <div class="fadeup bg-white rounded-3xl p-6 border border-mist hover:border-clay hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <div class="w-10 h-1 rounded-full bg-clay mb-4"></div>
           <h3 class="font-serif text-xl text-forest" x-text="p.n"></h3>
           <p class="text-sm text-ink/65 mt-1.5" x-text="p.d"></p>
           <button @click="wa(`Olá! Gostaria de saber mais sobre: ${p.n}.`)"
-                  class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-clay hover:gap-3 transition-all">Saber mais →</button>
+                  class="mt-auto pt-4 self-start inline-flex items-center gap-1 text-sm font-medium text-clay hover:gap-3 transition-all">Saber mais →</button>
         </div>
       </template>
     </div>
@@ -274,7 +270,7 @@ function app() {
   return {
     phone: '553134843100',
     address: 'Av. Cristiano Machado, 1682, Cidade Nova, Belo Horizonte - MG, 31140-660',
-    scrolled: false, tab: 'rosto', zoom: null, menu: false,
+        scrolled: false, tab: 'rosto', menu: false,
     form: { nome: '', interesse: '' },
     reasons: [
       { t: 'Manchas e melasma', d: 'Mudanças no tom da pele merecem avaliação e tratamento adequado.' },
